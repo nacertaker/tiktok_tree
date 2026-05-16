@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أهل السنة والجماعة</title>
+  <meta name="description" content="تطبيقات إسلامية من FENNECSOFT" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      min-height: 100vh;
+      background: #0d1117;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(20, 83, 45, 0.5), transparent),
+        radial-gradient(ellipse 60% 40% at 80% 100%, rgba(161, 98, 7, 0.15), transparent);
+      color: #f0fdf4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 16px 60px;
+    }
+
+    /* ── Profile ── */
+    .profile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 40px;
+    }
+
+    .avatar-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #16a34a, #d97706, #16a34a, #d97706, #16a34a);
+      animation: spin 6s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .avatar-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 3px solid #0d1117;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .profile-name {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: #f0fdf4;
+      letter-spacing: 0.02em;
+    }
+
+    .profile-sub {
+      font-size: 0.82rem;
+      color: #86efac;
+      opacity: 0.75;
+      margin-top: -8px;
+    }
+
+    /* ── Section title ── */
+    .section-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: #d97706;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    /* ── App Cards ── */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      width: 100%;
+      max-width: 400px;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 20px;
+      padding: 22px 20px;
+      backdrop-filter: blur(12px);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover { transform: translateY(-3px); border-color: rgba(22,163,74,0.4); }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: contain;
+      flex-shrink: 0;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.4);
+    }
+
+    .app-info { flex: 1; }
+
+    .app-name {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: #f0fdf4;
+      line-height: 1.3;
+    }
+
+    .app-desc {
+      font-size: 0.78rem;
+      color: #86efac;
+      opacity: 0.7;
+      margin-top: 3px;
+      line-height: 1.5;
+    }
+
+    /* ── Badges row ── */
+    .badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 9px 16px;
+      text-decoration: none;
+      color: #f0fdf4;
+      font-size: 0.8rem;
+      font-weight: 600;
+      flex: 1;
+      min-width: 120px;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s, transform 0.15s;
+    }
+
+    .badge:hover {
+      background: rgba(22,163,74,0.18);
+      border-color: #16a34a;
+      transform: scale(1.03);
+    }
+
+    .badge svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .badge-label { display: flex; flex-direction: column; line-height: 1.2; }
+    .badge-label span:first-child { font-size: 0.62rem; opacity: 0.65; font-weight: 400; }
+    .badge-label span:last-child { font-size: 0.82rem; font-weight: 700; }
+
+    /* ── Divider ── */
+    .divider {
+      width: 100%;
+      max-width: 400px;
+      height: 1px;
+      background: linear-gradient(to left, transparent, rgba(22,163,74,0.3), transparent);
+      margin: 10px 0;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      margin-top: 48px;
+      text-align: center;
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.2);
+      letter-spacing: 0.06em;
+    }
+
+    /* ── Bismillah ── */
+    .bismillah {
+      font-size: 1.1rem;
+      color: #d97706;
+      opacity: 0.6;
+      margin-bottom: 32px;
+      letter-spacing: 0.05em;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bismillah">بسم الله الرحمن الرحيم</div>
+
+  <!-- Profile -->
+  <div class="profile">
+    <div class="avatar-wrap">
+      <div class="avatar-ring"></div>
+      <div class="avatar-inner">
+        <img src="sunah.png" alt="أهل السنة والجماعة" />
+      </div>
+    </div>
+    <div class="profile-name">أهل السنة والجماعة</div>
+    <div class="profile-sub">FENNECSOFT — تطبيقات إسلامية</div>
+  </div>
+
+  <div class="section-title">تطبيقاتنا</div>
+
+  <div class="cards">
+
+    <!-- App 1: بطاقات الحديث -->
+    <div class="card">
+      <div class="card-header">
+        <img src="hadithCardLogo2.png" class="app-icon" alt="بطاقات الحديث" />
+        <div class="app-info">
+          <div class="app-name">بطاقات الحديث</div>
+          <div class="app-desc">أكثر من 4000 حديث نبوي صحيح مع الشرح وتخصيص البطاقات</div>
+        </div>
+      </div>
+      <div class="badges">
+        <a class="badge" href="https://play.google.com/store/apps/details?id=com.fennecsoft.hadithcards&pcampaignid=web_share" target="_blank" rel="noopener">
+          <!-- Google Play icon -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.18 1.07A1.5 1.5 0 001.5 2.5v19a1.5 1.5 0 002.22 1.32l17-9.5a1.5 1.5 0 000-2.64l-17-9.5A1.5 1.5 0 003.18 1.07z" fill="url(#gp1)"/>
+            <defs>
+              <linearGradient id="gp1" x1="1.5" y1="12" x2="20.5" y2="12" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00C6FF"/>
+                <stop offset="0.4" stop-color="#00E676"/>
+                <stop offset="0.7" stop-color="#FFEA00"/>
+                <stop offset="1" stop-color="#FF6D00"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="badge-label">
+            <span>تحميل من</span>
+            <span>Google Play</span>
+          </div>
+        </a>
+        <a class="badge" href="https://apps.apple.com/us/app/بطاقات-الحديث/id6768929678" target="_blank" rel="noopener">
+          <!-- App Store icon -->
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+          </svg>
+          <div class="badge-label">
+            <span>تحميل من</span>
+            <span>App Store</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- App 2: ختمة AI -->
+    <div class="card">
+      <div class="card-header">
+        <img src="iconlauncher2.png" class="app-icon" alt="ختمة AI" />
+        <div class="app-info">
+          <div class="app-name">ختمة AI</div>
+          <div class="app-desc">تتبع ختمة القرآن الكريم بمساعدة الذكاء الاصطناعي</div>
+        </div>
+      </div>
+      <div class="badges">
+        <a class="badge" href="https://play.google.com/store/apps/details?id=com.fennecsoft.khatmaai&pcampaignid=web_share" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M3.18 1.07A1.5 1.5 0 001.5 2.5v19a1.5 1.5 0 002.22 1.32l17-9.5a1.5 1.5 0 000-2.64l-17-9.5A1.5 1.5 0 003.18 1.07z" fill="url(#gp2)"/>
+            <defs>
+              <linearGradient id="gp2" x1="1.5" y1="12" x2="20.5" y2="12" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#00C6FF"/>
+                <stop offset="0.4" stop-color="#00E676"/>
+                <stop offset="0.7" stop-color="#FFEA00"/>
+                <stop offset="1" stop-color="#FF6D00"/>
+              </linearGradient>
+            </defs>
+          </svg>
+          <div class="badge-label">
+            <span>تحميل من</span>
+            <span>Google Play</span>
+          </div>
+        </a>
+        <a class="badge" href="https://apps.apple.com/us/app/%D8%AE%D8%AA%D9%85%D8%A9-ai/id6755329336" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+          </svg>
+          <div class="badge-label">
+            <span>تحميل من</span>
+            <span>App Store</span>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="footer">FENNECSOFT &copy; 2026</div>
+
+</body>
+</html>
